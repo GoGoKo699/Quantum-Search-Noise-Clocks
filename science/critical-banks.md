@@ -9,7 +9,7 @@ At the boundary where one selected age window gives only linear search cost, man
 Use the [common model](model.md). Fix
 
 ```math
-\beta>1,\qquad \alpha=\beta+1,\qquad 0<c_L<\tfrac12.
+\beta>1,\qquad \alpha=\beta+1,\qquad 0\lt c_L\lt \tfrac12.
 ```
 
 The pre-query age $`a`$ has hazard
@@ -24,7 +24,7 @@ c_L(a+2)^{-\beta},&a\text{ even},\\
 
 The law is fixed and known as $`N`$ grows. Its survival probability satisfies $`S(\ell)\sim C\ell^{-\alpha}`$, by the [same tail calculation](predictable-queries.md#survival-asymptotics) used for the supercritical family. In particular, its gap length $`L`$ has finite mean $`\mu`$ and finite variance because $`\alpha>2`$.
 
-**Theorem 3.** For every fixed $`0<\epsilon<1/2`$,
+**Theorem 3.** For every fixed $`0\lt \epsilon\lt 1/2`$,
 
 ```math
 Q_\epsilon(N;L)=\Theta_{\beta,c_L,\epsilon}(N/\log N).
@@ -92,7 +92,7 @@ For sufficiently large $`N`$, $`J=\Theta(T)`$. Since complete cycle lengths are 
 ```math
 \Pr\!\left(\sum_{j=1}^J L_j>T/2\right)
 \le
-\frac{J\operatorname{Var}(L)}
+\frac{J\mathrm{Var}(L)}
 {(T/2-J\mu)^2}
 =O(1/T).
 ```
@@ -108,7 +108,7 @@ q_i=S(2A_i)\asymp A_i^{-\alpha}.
 Among the first $`J`$ cycles, the qualifying count $`C_i`$ is binomial. Counts at different scales may be correlated; no independence between scales is needed. For each scale,
 
 ```math
-\Pr(C_i<Jq_i/2)\le e^{-Jq_i/8}.
+\Pr(C_i\lt Jq_i/2)\le e^{-Jq_i/8}.
 ```
 
 On the complementary event bank $`i`$ receives at least $`c_1T A_i^{1-\alpha}=c_1T A_i^{-\beta}`$ active calls, for a positive law-dependent constant $`c_1`$. Dividing by $`m_i\asymp A_i^\beta`$ and allowing for one unfinished trial gives a deterministic integer
@@ -155,11 +155,11 @@ Let $`X_{i,r}`$ indicate cleanliness of trial $`r`$ at scale $`i`$. At successiv
 Iterating this bound over the deterministic first $`R_i`$ trials, and using the exponential Markov inequality, gives
 
 ```math
-\Pr\!\left(\sum_{r=1}^{R_i}X_{i,r}<R_i/2\right)
+\Pr\!\left(\sum_{r=1}^{R_i}X_{i,r}\lt R_i/2\right)
 \le e^{-cR_i}
 ```
 
-for an absolute $`c>0`$. For example, $`s=\log2`$ gives a factor $`\sqrt2(1+\eta)/2<1`$ per trial.
+for an absolute $`c>0`$. For example, $`s=\log2`$ gives a factor $`\sqrt2(1+\eta)/2\lt 1`$ per trial.
 
 These cleanliness events are defined on the infinite schedule before restricting to the hard cap. Intersect them with the occupancy event that ensures the first $`R_i`$ trials fit. Conditioning first on a trial fitting the horizon would not justify the same cleanliness estimate. A union bound over all banks is sufficient; the occupancy and cleanliness events need not be independent.
 
@@ -220,7 +220,7 @@ For the same family with arbitrary fixed $`\alpha>1`$ and $`\beta>1`$,
 
 | Hazard exponents | Optimal fixed-error charged queries | Proof |
 |---|---|---|
-| $`\beta<\alpha-1`$ | $`\Theta(N)`$ | The stationary inverse-hazard sum is bounded; a basis scan attains the bound. |
+| $`\beta\lt \alpha-1`$ | $`\Theta(N)`$ | The stationary inverse-hazard sum is bounded; a basis scan attains the bound. |
 | $`\beta=\alpha-1`$ | $`\Theta(N/\log N)`$ | Theorem 3 above. |
 | $`\beta>\alpha-1`$ | $`\Theta(N^{1/2+(\alpha-1)/(2\beta)})`$ | [Theorem 2](predictable-queries.md#alternating-hazard-theorem). |
 

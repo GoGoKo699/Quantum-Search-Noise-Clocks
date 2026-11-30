@@ -268,7 +268,7 @@ ARS already supplies the general correlated-noise model, potential and predictab
 
 The harmonic hazard condition limits how safe a particular old age can become. The second theorem deliberately permits much safer ages.
 
-Fix $`\alpha>1`$, $`\beta>\max\{1,\alpha-1\}`$ and $`0<c_L<1/2`$. Set
+Fix $`\alpha>1`$, $`\beta>\max\{1,\alpha-1\}`$ and $`0\lt c_L\lt1/2`$. Set
 
 ```math
 h(a)=
@@ -357,7 +357,7 @@ The last row is the existing single-window result. At equality, the bank constru
 
 ## Equal mean and tail, different costs
 
-The smooth and alternating laws can be matched more closely than their exponent. Write their means as $`\mu_i`$ and tail coefficients as $`C_i>0`$, for $`i\in\{s,a\}`$. Choose $`0<c_*<\min_i C_i`$ and $`\lambda_i=c_*/C_i`$.
+The smooth and alternating laws can be matched more closely than their exponent. Write their means as $`\mu_i`$ and tail coefficients as $`C_i>0`$, for $`i\in\{s,a\}`$. Choose $`0\lt c_*\lt\min_i C_i`$ and $`\lambda_i=c_*/C_i`$.
 
 To set a common mean, choose
 

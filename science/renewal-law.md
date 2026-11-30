@@ -141,7 +141,7 @@ This step already optimizes out the algorithm-dependent active magnitude. Correl
 
 ### The crossing bound
 
-If $`A_1<R`$, the first entrance into $`[R,\infty)`$ must occur at age exactly $`R`$, because the age only increases by one or resets to zero. Hence
+If $`A_1\lt R`$, the first entrance into $`[R,\infty)`$ must occur at age exactly $`R`$, because the age only increases by one or resets to zero. Hence
 
 ```math
 \{\tau_R\le T\}
