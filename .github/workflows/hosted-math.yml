@@ -63,6 +63,7 @@ jobs:
             fi
             if test -f "$output/hosted-report.json" && grep -Eq 'HTTP (502|503|504)' "$output/hosted-report.json"; then
               previous="$output"
+              sleep "$((attempt * 5))"
             else
               exit "$status"
             fi
