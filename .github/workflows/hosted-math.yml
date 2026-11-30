@@ -41,6 +41,11 @@ jobs:
         run: |
           export NODE_PATH="$RUNNER_TEMP/math-runtime/node_modules"
           node verification/hosted_math/probe_hosted_math.cjs --root "$GITHUB_WORKSPACE/checked-source" --repository "$GITHUB_REPOSITORY" --revision "$CAPTURE_REVISION" --page README.md --output "$RUNNER_TEMP/hosted-probe" || echo "Representative probe retained diagnostic evidence"
+      - name: Diagnose the exact critical proof page
+        if: ${{ !cancelled() }}
+        run: |
+          export NODE_PATH="$RUNNER_TEMP/math-runtime/node_modules"
+          node verification/hosted_math/search-diagnose-hosted.cjs
       - name: Compare every final hosted expression
         if: ${{ !cancelled() }}
         run: |
@@ -70,6 +75,7 @@ jobs:
           name: hosted-math-${{ env.CAPTURE_REVISION }}-${{ github.run_attempt }}
           path: |
             ${{ runner.temp }}/hosted-probe
+            ${{ runner.temp }}/search-diagnostic
             ${{ runner.temp }}/hosted-math-*
           if-no-files-found: error
           retention-days: 14
