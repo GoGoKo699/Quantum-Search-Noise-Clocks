@@ -24,7 +24,9 @@ These passages are entry points to the corresponding parts of the [bridge](bridg
 
 ## What the bridge supplies
 
-The bridge develops the project's density-matrix channel, hidden measurement outcome, post-query flag, protected logical register, renewal age, conditional hazard and stationary startup. It then connects those objects to the two canonical theorems and the equal-mean, equal-asymptotic-tail comparison.
+The bridge develops the project's density-matrix channel, hidden measurement outcome, post-query flag, protected logical register, renewal age, conditional hazard and stationary startup. It then connects those objects to the truncated-moment theorem, the alternating-family phase diagram, and the equal-mean, equal-asymptotic-tail comparison.
+
+The same anchor supports the [critical-bank construction](../science/critical-banks.md). Sections 1.1–1.2 supply the language of separate registers and known gates; Sections 19.1 and 19.3 supply coherent search and its success probabilities; Chapter 21 fixes the query resource; Chapter 23 explains why an attaining algorithm and an all-algorithm lower bound are separate obligations. The bridge supplies the additional mechanism: a partially completed Grover trial can remain in its own protected bank while another bank uses a different age window. The renewal occupation estimates, adapted clean-trial argument, and deterministic deadline are project-specific proofs, rather than results attributed to the notes.
 
 The noisy all-algorithm converse is a separate **research dependency**: Agarwal–Rao–Song, *Noisy Quantum Query Complexity via Fractional Block Sensitivity*, [arXiv:2610.00506v2](https://arxiv.org/html/2610.00506v2). Its potential is imported and mapped to this model in [the progress-bound account](../science/progress-bound.md). Childs provides the ideal-query foundation; the research paper supplies the noisy inequality; the project supplies the renewal estimates and matching algorithms.
 

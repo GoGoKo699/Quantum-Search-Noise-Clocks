@@ -240,4 +240,4 @@ The full-support pair has exactly equal means and asymptotically equal survival 
 The one-forbidden-gap comparison does preserve the entire survival sequence from length four onward. Its changed probabilities create one zero hazard. Together, the two constructions separate the roles of the gap tail and the conditional event hazard under the [specified information and memory resources](model.md).
 
 The full-support comparison uses only the strict power regime
-$`\beta>\max\{1,\alpha-1\}`$. It does not rely on a matching theorem at the excluded critical boundary. These examples establish no claims for unflagged noise, unprotected memory, several marked items, or a different physical clock.
+$`\beta>\max\{1,\alpha-1\}`$. The separate [critical-bank theorem](critical-banks.md) closes the boundary $`\beta=\alpha-1>1`$; it is not needed for this strict-power comparison. These examples establish no claims for unflagged noise, unprotected memory, several marked items, or a different physical clock.

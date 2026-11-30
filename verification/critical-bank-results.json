@@ -1,0 +1,137 @@
+{
+  "basis_verification": {
+    "cases": 96,
+    "dimensions_N": [
+      2,
+      3,
+      5
+    ],
+    "flagged_and_unflagged_verification_checked": true,
+    "status": "passed_exact_basis_algebra",
+    "zero_input_acceptance_exactly_zero": true
+  },
+  "causal_schedule": {
+    "checked_hard_cap_prefixes": 30720,
+    "cross_cycle_trial_continuations": 164,
+    "distinct_predictable_action_histories": 3069,
+    "flag_histories": 3072,
+    "flagged_trial_completions": 57,
+    "history_length": 10,
+    "initial_ages": [
+      0,
+      4,
+      8
+    ],
+    "observed_verification_ages": [
+      0,
+      5,
+      7,
+      13
+    ],
+    "prefixes_with_pending_unverified_trial": 114,
+    "status": "passed"
+  },
+  "check_critical_banks_sha256": "8689ad171feb99e317f02d43a335cb777a26d8ff59ec05ec18111ed29f7d205a",
+  "completed_trial_channels": {
+    "age_zero_verifications_after_active_flags": 4,
+    "charged_verifications": 72,
+    "clean_completed_trials": 68,
+    "dimension_N": 3,
+    "dirty_completed_trials": 4,
+    "gap_sequences": [
+      [
+        8,
+        16,
+        8,
+        16
+      ],
+      [
+        7,
+        5,
+        16,
+        16
+      ],
+      [
+        16,
+        16,
+        16
+      ],
+      [
+        10,
+        12,
+        8,
+        16
+      ]
+    ],
+    "marked_cases": [
+      "none",
+      0,
+      1,
+      2
+    ],
+    "maximum_clean_state_trace_distance": 7.91033905045424e-15,
+    "maximum_probability_error": 7.993605777301127e-15,
+    "maximum_zero_input_acceptance": 1.605922177754836e-33,
+    "status": "passed"
+  },
+  "environment": {
+    "numpy": "2.3.5",
+    "python": "3.12.14"
+  },
+  "finite_cycle_arithmetic": {
+    "count_distributions": [
+      {
+        "exact_count_distribution": {
+          "0": "1/8",
+          "1": "3/8",
+          "2": "3/8",
+          "3": "1/8"
+        },
+        "qualifying_probability": "1/2",
+        "window_start": 4
+      },
+      {
+        "exact_count_distribution": {
+          "0": "27/64",
+          "1": "27/64",
+          "2": "9/64",
+          "3": "1/64"
+        },
+        "qualifying_probability": "1/4",
+        "window_start": 8
+      }
+    ],
+    "cycles_per_sequence": 3,
+    "exhaustive_gap_sequences": 64,
+    "finite_gap_distribution": {
+      "11": "1/4",
+      "19": "1/4",
+      "2": "1/4",
+      "7": "1/4"
+    },
+    "scope": "finite occupation, completed-verification, and binomial identities only",
+    "status": "passed_exact_rational_arithmetic"
+  },
+  "floating_point_tolerance": 2e-12,
+  "generated_at_utc": "2026-11-30T13:12:45.089277+00:00",
+  "limitation": "Finite checks do not establish concentration, asymptotic rates, or all-algorithm lower bounds.",
+  "schema_version": 1,
+  "shared_channel_primitives_sha256": "8dc2162fe10dbe48d6b0114ed54d8f5eca3dc64ee93faee5b25f83f1b266f164",
+  "status": "passed",
+  "two_bank_channels": {
+    "active_event_trace_distance_control": 0.6666666666666676,
+    "dimension_N": 3,
+    "exhaustive_flag_histories": 256,
+    "full_channel_calls": 1536,
+    "logical_input": "entangled two-bank state with nontrivial phases",
+    "marked_cases": [
+      "none",
+      0,
+      1,
+      2
+    ],
+    "maximum_joint_trace_distance": 1.8833424066293545e-16,
+    "maximum_parked_marginal_change": 2.3836999524786376e-16,
+    "status": "passed"
+  }
+}

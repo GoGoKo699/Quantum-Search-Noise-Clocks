@@ -11,9 +11,10 @@ From the repository root, using Python 3.12 or a compatible environment:
 ```sh
 python -m pip install -r verification/requirements.txt
 python verification/check_models.py
+python verification/check_critical_banks.py
 ```
 
-The script writes `verification/results.json`. Use `--output PATH` to choose another destination. NumPy is the only third-party dependency. The committed output records the actual interpreter and NumPy versions, deterministic seed, numerical tolerance, and SHA-256 hash of the executed script. Timestamps and floating-point roundoff can differ on a rerun.
+The original model script writes `verification/results.json`; the critical-bank script writes `verification/critical-bank-results.json`. Each accepts `--output PATH`. NumPy is the only third-party dependency. The outputs record the actual interpreter and NumPy versions, numerical tolerance, and SHA-256 hashes of the executed sources. The original script also records its deterministic seed; the critical-bank checks use exhaustive histories and fixed channel inputs. Timestamps and floating-point roundoff can differ on a rerun.
 
 ## What is checked
 
@@ -26,6 +27,33 @@ The script writes `verification/results.json`. Use `--output PATH` to choose ano
 **Finite-size moment illustrations.** Deterministic sums show the behavior of $`M_R`$ for three Pareto tails and the logarithmic finite-mean boundary example. These are labeled illustrations in the output. They neither simulate a full large quantum algorithm nor establish the asymptotic theorem.
 
 The channel checks use complex128 arithmetic with tolerance $`2\times10^{-12}`$; the finite-support renewal checks use exact fractions. No Monte Carlo success estimate is used.
+
+## Critical multiscale-bank checks
+
+The [critical-boundary construction](../science/critical-banks.md) assigns disjoint even-age windows to protected Grover registers. Its finite verifier checks the causal policy and the complete channels underlying it.
+
+**Causal schedules and hard caps.** All 1,024 binary flag histories of length ten are enumerated from each of initial ages zero, four, and eight. Every prefix is treated as a possible hard cap. Histories sharing the same available past issue the same query before the next flag is revealed. The checks count active, dummy, and verification calls, including trials carried across renewal cycles. If the cap arrives immediately after a completed trial, the pending verification remains unperformed. A completing active flag resets the next age to zero; otherwise immediate verification occurs at an odd age. Neither verification case consumes another bank's active slot.
+
+**Two-bank quantum channels.** For $`N=3`$, two protected banks begin in an entangled state with nontrivial phases. Explicit swaps, XOR queries, pinching, and diffusion evolve both banks, the physical query index, and the answer. Every six-call flag pattern is checked for each possible marked position and for the zero input. The full joint state agrees with independently applying the corresponding local logical channel; the parked bank's marginal stays unchanged. Deliberately dephasing an active query gives a trace-distance control of approximately $`2/3`$, so active errors are not silently treated as harmless parking events.
+
+**Completed trials and verified outputs.** Four finite gap sequences exercise clean trials, corrupted trials, trials spanning cycles, and immediate age-zero verification. Before measuring each clean trial, its full output density matrix is compared with ideal Grover evolution and its marked probability with $`\sin^2((2m+1)\theta_N)`$. The candidate is measured, transferred into the physical query index, and verified by an explicit XOR query. Every verification is included in the physical query count; the measured bank and physical query/answer registers are explicitly reinitialized. Separate basis-state checks in dimensions two, three, and five establish exactly, using only zero-one amplitudes, that verification accepts precisely the marked candidate and always rejects the zero input, with either flag. Small residuals in the complete floating-point channel simulation are recorded separately from this exact basis identity.
+
+**Finite renewal arithmetic.** Exact rational enumeration of all 64 sequences of three iid gaps from $`\{2,7,11,19\}`$ checks the qualifying-cycle count distributions against their binomial probabilities. It also checks the lower bound on active-slot occupation and on completed, verified trials, with the final verification call explicitly included. This finite-support distribution tests the bookkeeping; it is not the heavy-tailed critical law.
+
+The small trial lengths in these checks are synthetic scheduling parameters. The asymptotic $`N/\log N`$ theorem, concentration estimates, and all-algorithm converse remain analytical results; none follows from these finite tests.
+
+The recorded critical-bank run used CPython 3.12.14 and NumPy 2.3.5:
+
+| Quantity | Observed result |
+| --- | ---: |
+| Exhaustive ten-call flag histories | 3,072 |
+| Checked hard-cap prefixes | 30,720 |
+| Full two-bank channel comparisons | 1,536 calls |
+| Maximum joint-channel trace distance | $`1.88\times10^{-16}`$ |
+| Clean completed trial states checked | 68 |
+| Maximum clean-trial trace distance | $`7.91\times10^{-15}`$ |
+| Charged trial verifications | 72 |
+| Exact basis verification cases | 96 |
 
 ## Recorded run
 
