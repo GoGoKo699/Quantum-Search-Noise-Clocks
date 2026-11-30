@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
-      CAPTURE_REVISION: f4b56b8d1cd4ea1e9832461137e4405bac1f0bfb
+      CAPTURE_REVISION: 1db5900c448c65c9c0843bdf2990e23d6455ccd0
     steps:
       - name: Check out the validation helpers
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -41,11 +41,6 @@ jobs:
         run: |
           export NODE_PATH="$RUNNER_TEMP/math-runtime/node_modules"
           node verification/hosted_math/probe_hosted_math.cjs --root "$GITHUB_WORKSPACE/checked-source" --repository "$GITHUB_REPOSITORY" --revision "$CAPTURE_REVISION" --page README.md --output "$RUNNER_TEMP/hosted-probe" || echo "Representative probe retained diagnostic evidence"
-      - name: Diagnose the exact critical proof page
-        if: ${{ !cancelled() }}
-        run: |
-          export NODE_PATH="$RUNNER_TEMP/math-runtime/node_modules"
-          node verification/hosted_math/search-diagnose-hosted.cjs
       - name: Compare every final hosted expression
         if: ${{ !cancelled() }}
         run: |
@@ -76,7 +71,6 @@ jobs:
           name: hosted-math-${{ env.CAPTURE_REVISION }}-${{ github.run_attempt }}
           path: |
             ${{ runner.temp }}/hosted-probe
-            ${{ runner.temp }}/search-diagnostic
             ${{ runner.temp }}/hosted-math-*
           if-no-files-found: error
           retention-days: 14

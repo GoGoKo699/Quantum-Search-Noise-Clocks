@@ -203,7 +203,7 @@ The complete deterministic cap is $`T_0+T=O(N/\log N)`$. It charges every physic
 | Resource | Construction |
 |---|---|
 | Supplied unknown operation | Ordinary XOR query on one index and answer register, followed by the specified flagged index noise. |
-| Prepared states | One known uniform state per bank; a fixed basis query index; answer states $`|+\rangle`$, $`|-\rangle`$ and $`|0\rangle`$ as prescribed. |
+| Prepared states | One known uniform state per bank; a fixed basis query index; answer states $`\lvert+\rangle`$, $`\lvert-\rangle`$ and $`\lvert0\rangle`$ as prescribed. |
 | Quantum memory | $`k_N`$ search registers, one physical query register, an answer qubit and shared known-control ancillas: $`O(\log^2N)`$ protected qubits. |
 | Known controls | Bank swaps, answer-state changes, diffusion, basis loading, measurements and resets. For power-of-two $`N`$, standard implementations use $`O(\log N)`$ elementary known gates per physical call, with reusable reflection workspace. |
 | Classical storage | One trial counter per bank plus age, horizon and candidate registers: $`O(\log^2N)`$ bits. Saturating the age above the largest active window suffices until the next flag. |
