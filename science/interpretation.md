@@ -2,7 +2,7 @@
 
 [Science guide](README.md) · [Repository](../README.md)
 
-The two algorithms use temporal structure in different ways. The paired-interval algorithm obtains a reward proportional to the square of a coherent run, up to Grover saturation. The protected-memory algorithm accumulates useful queries across many separate intervals, selecting each query from the conditional risk known before it. Both pay for every call that moves the clock.
+The constructions use temporal structure in different ways. The paired-interval algorithm obtains a reward proportional to the square of a coherent run, up to Grover saturation. The protected-memory algorithm accumulates useful queries across many separate intervals, selecting each query from the conditional risk known before it. The critical-bank construction stores separate partial computations for many age windows and adds their search rewards. All constructions pay for every call that moves the clock.
 
 ## Quantities held equal
 
@@ -28,7 +28,7 @@ Thus the classical same-oracle cost is $`\Theta(N)`$ for every clock considered 
 
 During an inactive call, the physical query register is a fixed basis state. The logical Grover state remains in a different, protected register. Index dephasing therefore acts on a register carrying no logical coherence. Swaps move the logical state into the query register only for selected active calls. This mechanism relies on the [channel location specified in the model](model.md#index-dephasing-and-its-flag).
 
-The algorithms use $`O(\log N)`$ qubits: one or two index registers, the answer qubit, and standard preparation and reflection ancillas. The result allows arbitrary workspace in its lower bounds, so these upper bounds do not derive from an imposed memory restriction. Age and query counters can be saturated or bounded by the deterministic horizon and require $`O(\log N)`$ bits asymptotically for each fixed law and error.
+The paired-interval and supercritical single-window algorithms use $`O(\log N)`$ qubits: one or two index registers, the answer qubit, and standard preparation and reflection ancillas. The [critical bank](critical-banks.md#circuit-and-resource-account) uses $`O(\log N)`$ such registers, totaling $`O(\log^2N)`$ protected qubits and classical counter bits. Its logarithmically many windows each contribute the same order of search reward. A $`k`$-bank variant attains $`O(N/k)`$ calls for $`k`$ up to a fixed multiple of $`\log N`$; no matching memory-restricted converse is claimed. The result allows arbitrary workspace in its lower bounds, so these upper bounds do not derive from an imposed memory restriction. Age and query counters can be saturated or bounded by the deterministic horizon and require $`O(\log N)`$ bits asymptotically for each fixed law and error.
 
 Known-state preparation, swaps and the diffusion reflection require no hidden-data oracle. For a power-of-two search space, standard ideal gate implementations have a polynomial logarithmic gate overhead per useful query; finite-precision synthesis adds its usual precision cost. The theorems count oracle calls and do not claim optimal gate count, fault-tolerant overhead, or laboratory wall-clock time.
 
@@ -38,10 +38,10 @@ The law and target error are fixed before $`N`$ grows. A stationary residual int
 
 The clock advances on physical queries. Passive waiting does not advance it, and dummy calls are counted. Past flags are available after each query; the measured index and future flags are inaccessible. All gates and the protected workspace are ideal. Noise that acts on all memory, advances during gates or idle wall-clock time, or lacks the stated flag is a different access model.
 
-The task promises zero or one mark. The upper bounds use that promise to choose Grover run lengths. Multiple-mark search, learning an unknown noise law, sharp error dependence, and the critical alternating-hazard boundary $`\beta=\alpha-1>1`$ are outside the proved matching results. At that boundary the present estimates give only $`\Omega(N/\log N)`$ and $`O(N)`$.
+The task promises zero or one mark. The upper bounds use that promise to choose Grover run lengths. Multiple-mark search, learning an unknown noise law and sharp error dependence require separate analysis. The alternating family’s critical boundary $`\beta=\alpha-1>1`$ has matching $`\Theta(N/\log N)`$ bounds, completing its phase diagram for $`\beta>1`$. This construction uses finite variance of the renewal gaps to place a fixed number of complete cycles inside its deterministic query cap; it does not assume a finite mean stationary residual interval.
 
 ## Scientific contribution and inherited framework
 
-[Agarwal–Rao–Song](../references/related-work.md) already identify predictable conditional noise rates and supply the quantum progress framework for arbitrary exogenous correlated schedules. Earlier measurement and search work also establishes that temporal noise structure can matter. The contribution here is the matched stationary-renewal resource law, its treatment of rare old initial intervals, and the causal full-support constructions with matched rate and asymptotic tail but different optimal search exponents.
+[Agarwal–Rao–Song](../references/related-work.md) already identify predictable conditional noise rates and supply the quantum progress framework for arbitrary exogenous correlated schedules. Earlier measurement and search work also establishes that temporal noise structure can matter. The contribution here is the matched stationary-renewal resource law, its treatment of rare old initial intervals, the causal full-support constructions with matched rate and asymptotic tail but different optimal search exponents, and the critical multiscale policy that attains the harmonic opportunity bound.
 
 The [verification record](../verification/README.md) checks concrete channels, indexing and finite renewal identities. The all-algorithm lower bounds and asymptotic conclusions rest on the mathematical arguments, not on numerical fits.

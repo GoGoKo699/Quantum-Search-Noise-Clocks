@@ -30,6 +30,14 @@ Q_{\rm alternating}(N)=\Theta(N^{3/4}).
 
 Both clocks have positive noise risk at every age and finite gap variance. Their mean event rate and asymptotic tail coefficient/exponent agree. The algorithm [parks its logical state](science/predictable-queries.md) during risky calls and accumulates Grover queries at predictable low-risk ages. The [matching construction](science/comparisons.md) gives exact equality of the mean and leading tail, without claiming equality of every higher numerical moment.
 
+**Pooling critical noise ages.** In the alternating family, $`\alpha`$ is the survival-tail exponent and $`\beta`$ is the decay exponent of the low-risk even-age hazard. At $`\beta=\alpha-1>1`$, a bank of protected partial Grover computations pools disjoint age windows and achieves
+
+```math
+Q_\epsilon(N;L)=\Theta(N/\log N).
+```
+
+The [critical-bank construction](science/critical-banks.md) uses $`O(\log^2N)`$ protected qubits and counts every startup, dummy and verification call. Each trial prepares a known uniform state, exposes it only at its window’s even ages, measures a candidate, and checks that candidate with a basis query. Different banks keep their partial computations while the same physical oracle serves another age window.
+
 ## Search regimes
 
 | Fixed gap law | Optimal charged quantum queries |
@@ -38,14 +46,16 @@ Both clocks have positive noise risk at every age and finite gap variance. Their
 | Smooth power law, $`\alpha=2`$ | $`\Theta(N/\log N)`$ |
 | Smooth power law, $`\alpha>2`$ | $`\Theta(N)`$ |
 | Survival $`1/[\ell(1+\log\ell)^p]`$, $`p>1`$ | $`\Theta(\sqrt N(\log N)^p)`$ |
-| Alternating hazards, $`\alpha>1`$, $`\beta>\max\{1,\alpha-1\}`$ | $`\Theta(N^{1/2+(\alpha-1)/(2\beta)})`$ |
+| Alternating hazards, $`1<\beta<\alpha-1`$ | $`\Theta(N)`$ |
+| Alternating hazards, $`\beta=\alpha-1>1`$ | $`\Theta(N/\log N)`$ |
+| Alternating hazards, $`\beta>\max\{1,\alpha-1\}`$ | $`\Theta(N^{1/2+(\alpha-1)/(2\beta)})`$ |
 
-The [examples](science/examples.md) and [alternating theorem](science/predictable-queries.md) specify the complete laws and proofs. The classical cost is $`\Theta(N)`$ throughout this same oracle model.
+The [examples](science/examples.md), [alternating theorem](science/predictable-queries.md) and [critical-bank theorem](science/critical-banks.md) specify the complete laws and proofs. The classical cost is $`\Theta(N)`$ throughout this same oracle model.
 
 ## Read and reproduce
 
 - Start with the [scientific guide](science/README.md) and [exact model](science/model.md).
-- Go directly to the [resource theorem](science/renewal-law.md), [predictability theorem](science/predictable-queries.md), or [matched comparisons](science/comparisons.md).
+- Go directly to the [resource theorem](science/renewal-law.md), [predictability theorem](science/predictable-queries.md), [critical-bank theorem](science/critical-banks.md), or [matched comparisons](science/comparisons.md).
 - Follow the [learning route](learning/README.md), with Andrew M. Childs's *Lecture Notes on Quantum Algorithms* as the single [educational anchor](learning/anchor.md), a [source-to-project bridge](learning/bridge.md), and [30 milestones](learning/milestones.md).
 - Read the [proof lineage and related work](references/related-work.md); the general correlated-noise model and quantum progress method are due to Agarwal–Rao–Song.
 - Run the [scientific checks](verification/README.md):
@@ -53,9 +63,10 @@ The [examples](science/examples.md) and [alternating theorem](science/predictabl
 ```bash
 python -m pip install -r verification/requirements.txt
 python verification/check_models.py --output verification/results.json
+python verification/check_critical_banks.py
 ```
 
-The numerical checks test exact channel ordering, protected-memory parking, and finite renewal identities. They do not establish asymptotic optimality; that conclusion comes from the analytical proofs.
+The numerical checks test exact channel ordering, protected-memory parking, finite renewal identities and the critical bank’s scheduling and verification contracts. They do not establish asymptotic optimality; that conclusion comes from the analytical proofs.
 
 ## Scope
 

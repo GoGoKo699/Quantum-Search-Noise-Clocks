@@ -28,6 +28,12 @@ Their framework already identifies predictable conditional rates as the relevant
 
 We use this inequality with $`p_t=h(A_t)`$. The new analysis stops the potential before an old-age excursion, controls the stationary initial interval and subsequent threshold crossings, and matches the resulting bound with a causal renewal algorithm. The alternating-hazard construction instead combines a capped drift estimate with selective coherent queries across multiple renewal cycles. We do not claim a new quantum adversary framework or the original observation that predictability matters.
 
+## Critical multiscale allocation
+
+The [critical-bank theorem](../science/critical-banks.md) resolves the alternating family at $`\beta=\alpha-1>1`$. The existing inverse-hazard calculation gives a harmonic $`\Omega(N/\log N)`$ converse. The attaining construction stores $`\Theta(\log N)`$ separate partial Grover computations, each exposed only in its own dyadic age window. Every scale supplies the same order of success per physical query, so the contributions add to a logarithmic gain. It counts startup, dummy and exact basis-verification calls and uses $`O(\log^2N)`$ protected qubits.
+
+ARS Section 6.1 already includes arbitrary exogenous correlated schedules and flags revealed after each query. Its Section 6.2 provides the general opportunity converse; Section 6.2.2 gives a matching construction for independent increasing rates $`p_t=\min\{1,\lambda t^\gamma\}`$. The multiscale stationary-renewal upper policy and its finite-horizon attainment do not follow from that lower-bound theorem. Grover amplification, fresh trials, conditional probability bounds and renewal concentration remain established tools. The added conclusion is the constructive closure of the critical boundary, with an explicit memory account, rather than a new adversary method or a general characterization of every correlated schedule.
+
 ## Earlier noisy-search algorithms and lower bounds
 
 Regev and Schiff [RS] establish the loss of quantum search speedup under independent oracle omissions. An omitted query and a query followed by index dephasing are different operations, so that theorem does not directly supply the converse used here.
@@ -56,7 +62,7 @@ The common scientific theme is therefore already established: temporal structure
 
 The Markov-omission theorem is not used as a proof input. Its hidden-state recurrence does not become the renewal dephasing potential through a change of parameters: an omitted oracle and an index measurement act differently on the algorithm's joint state.
 
-## What the two theorems establish together
+## What the resource and predictability theorems establish together
 
 For a smooth power-law survival $`S(\ell)\asymp\ell^{-\alpha}`$, with the stated global hazard condition, the resource formula yields $`N^{\alpha/2}`$ for $`1<\alpha<2`$, $`N/\log N`$ at $`\alpha=2`$, and $`N`$ for $`\alpha>2`$. The stopped argument also treats the finite-mean boundary $`S(\ell)\asymp[\ell(\log\ell)^p]^{-1}`$, $`p>1`$, giving $`\sqrt N(\log N)^p`$.
 
@@ -77,6 +83,8 @@ Positive mixtures with finite-support distributions make the smooth and alternat
 The mixture changes only a finite prefix of each hazard sequence. Both laws retain full support and their proved search exponents. They therefore have exactly the same stationary event rate $`1/\mu_*`$, the same isolated single-call marginal including its flag, and the same moment-finiteness thresholds.
 
 For example, $`\alpha=3,\beta=4`$ gives such a matched pair with costs $`N`$ and $`N^{3/4}`$, although both gap distributions have finite variance. Every finite-age hazard is positive. The faster algorithm accumulates useful coherent queries at low-risk ages while protecting the state during other charged calls; it receives no advance warning of the next event. Equality of the leading asymptotic tail is not equality of the entire survival sequence or of the numerical values of higher finite moments.
+
+The [critical theorem](../science/critical-banks.md) adds $`\Theta(N/\log N)`$ at $`\beta=\alpha-1>1`$. Below this boundary, for $`1<\beta<\alpha-1`$, the stationary inverse-hazard sum is bounded and the optimum is linear. This completes the family’s phase diagram for $`\beta>1`$, without claiming an optimal memory frontier.
 
 These conclusions concern the stated oracle interface. Protected memory, ideal controls, post-query flags and a query-driven clock are substantive assumptions. They do not imply the same behavior for noise acting continuously on all memory, or for a fixed finite cutoff of the heavy tail.
 

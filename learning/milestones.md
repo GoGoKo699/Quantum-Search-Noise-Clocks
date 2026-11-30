@@ -2,7 +2,7 @@
 
 [Learning guide](README.md) · [Selected anchor](anchor.md) · [Conceptual bridge](bridge.md) · [Scientific account](../science/README.md)
 
-This map describes the project's understanding targets and their scientific dependencies. The first 14 milestones assemble the quantum-query and renewal-probability foundations. The remaining 16 develop the two matching theorems, the controlled comparison between noise laws, and the meaning of their assumptions. Each phase moves from individual operations and objects toward an integrated account.
+This map describes the project's understanding targets and their scientific dependencies. The first 14 milestones assemble the quantum-query and renewal-probability foundations. The remaining 16 develop the moment law, selective-query and critical-bank mechanisms, the controlled comparison between noise laws, and the meaning of their assumptions. Each phase moves from individual operations and objects toward an integrated account.
 
 The sole educational anchor is Andrew M. Childs, *Lecture Notes on Quantum Algorithms*, **17 April 2025**, available as the [official PDF][childs]. Chapters 19, 21, and 23 provide the main algorithmic route, with Sections 1.1–1.2 supplying state and circuit language. Section links below include PDF page locations. Section 19.1 assumes familiarity with Grover search; the [bridge](bridge.md) supplies the rotation and event-order explanation needed here.
 
@@ -104,7 +104,7 @@ M01–M14 connect the search interface, coherent dynamics, information lost to n
 
 **Understanding target:** Distinguish a constructive upper bound from an all-algorithm converse. Explain why comparing the zero input with singleton inputs already supports the ideal search lower bound, and why observing poor performance of a particular noisy Grover strategy would not establish optimality.
 
-**Dependencies and story role:** [M01](#m01), [M06](#m06). This supplies the logical standard that both project theorems must meet.
+**Dependencies and story role:** [M01](#m01), [M06](#m06). This supplies the logical standard that the project's optimal-cost statements must meet.
 
 **Conceptual connection:** The same search promise supports an algorithm and an adversarial comparison of possible inputs.
 
@@ -210,7 +210,7 @@ M01–M14 connect the search interface, coherent dynamics, information lost to n
 
 ## Phase II: narrative and innovation
 
-M15–M20 assemble the truncated-moment law from an interrupted run and a universal converse. M21–M27 establish its reach, its obstruction, and the second matching theorem. M28–M30 integrate the exact comparison, resource accounting, attribution, and limits.
+M15–M20 assemble the truncated-moment law from an interrupted run and a universal converse. M21–M27 establish its reach, its obstruction, and the selective-query and critical-bank mechanisms. M28–M30 integrate the exact comparison, resource accounting, attribution, and limits.
 
 ### M15
 
@@ -344,55 +344,55 @@ M15–M20 assemble the truncated-moment law from an interrupted run and a univer
 
 **Central question:** Can useful timing structure remain when every possible gap has positive probability?
 
-**Understanding target:** Describe the even-age hazards of order $`a^{-\beta}`$ and odd-age hazards asymptotic to $`2\alpha/a`$, with $`\beta>\max\{1,\alpha-1\}`$. Explain why the gap survival still has a positive coefficient times $`\ell^{-\alpha}`$, and why the low-risk ages do not amount to guaranteed clean calls.
+**Understanding target:** Describe the even-age hazards of order $`a^{-\beta}`$ and odd-age hazards asymptotic to $`2\alpha/a`$, for fixed $`\alpha>1`$ and $`\beta>1`$. Explain why gap survival still has a positive coefficient times $`\ell^{-\alpha}`$, and why low-risk ages do not amount to guaranteed clean calls. Locate the single-window regime $`\beta>\alpha-1`$ and its critical boundary $`\beta=\alpha-1>1`$ within this same family.
 
-**Dependencies and story role:** [M10](#m10), [M11](#m11), [M21](#m21), [M23](#m23). This begins the second theorem with a fully positive clock rather than the zero-hazard obstruction.
+**Dependencies and story role:** [M10](#m10), [M11](#m11), [M21](#m21), [M23](#m23). This introduces the fully positive clock whose conditional opportunities support the single-window and multiscale algorithms.
 
 **Conceptual connection:** The same asymptotic gap tail can conceal different age-by-age conditional risks.
 
-**Source pointers:** Anchor connection: [Childs §21.1, specifying the oracle model][childs-query-model]. Canonical clock construction: [the alternating-hazard theorem](../science/predictable-queries.md#alternating-hazard-theorem) and [survival asymptotics](../science/predictable-queries.md#survival-asymptotics).
+**Source pointers:** Anchor connection: [Childs §21.1, specifying the oracle model][childs-query-model]. Canonical: [the alternating-hazard theorem](../science/predictable-queries.md#alternating-hazard-theorem), [survival asymptotics](../science/predictable-queries.md#survival-asymptotics), and [the critical boundary](../science/critical-banks.md).
 
 ### M25
 
-**Selecting useful queries without advance warning**
+**Selecting age windows and retaining partial searches**
 
-**Central question:** How can an algorithm exploit low-risk ages without knowing when the next event will occur?
+**Central question:** How can an algorithm exploit several low-risk age ranges while retaining the coherent progress made in each?
 
-**Understanding target:** Describe the policy that exposes the logical state only at even ages in $`[A,2A]`$, with $`A\asymp N^{1/(2\beta)}`$. Explain how past flags determine the age counter, how swaps implement active queries, and why all other calls remain charged basis-state dummy queries.
+**Understanding target:** Describe the single-window policy at $`A\asymp N^{1/(2\beta)}`$ in its strict regime. At criticality, explain the bank policy with disjoint dyadic windows $`[A_j,2A_j)`$, separate stored search states, and trial lengths $`m_j\asymp A_j^\beta`$. Track a partially completed bank across renewals and another bank's active calls. Explain how past flags determine age, swaps expose only the selected bank, and basis-state dummy calls advance the clock at full query cost.
 
-**Dependencies and story role:** [M03](#m03), [M09](#m09), [M14](#m14), [M24](#m24). This converts a statistical pattern into a causal quantum algorithm.
+**Dependencies and story role:** [M03](#m03), [M09](#m09), [M14](#m14), [M24](#m24). This converts the conditional-risk pattern into causal operations and explains the additional stored state used at criticality.
 
-**Conceptual connection:** The algorithm selects the risk to which it exposes its coherent state using information already available before the call.
+**Conceptual connection:** Protected registers allow different unfinished computations to use different age windows without revealing future events.
 
-**Source pointers:** Anchor: [Childs §1.2, circuits][childs-basics], and [§21.2, query transformations][childs-queries]. Canonical: [the causal query policy](../science/predictable-queries.md#causal-query-policy); bridge: [parking the logical state](bridge.md#parking-the-logical-state).
+**Source pointers:** Anchor: [Childs §1.2, circuits][childs-basics], and [§21.2, query transformations][childs-queries]. Canonical: [the causal query policy](../science/predictable-queries.md#causal-query-policy) and [critical search banks](../science/critical-banks.md); bridge: [parking the logical state](bridge.md#parking-the-logical-state) and [the small bank schedule](bridge.md#a-small-scheduling-example).
 
 ### M26
 
-**Paying for rare opportunities**
+**Completing enough clean trials before a fixed deadline**
 
-**Central question:** Does waiting for low-risk ages still produce an advantage after every intervening call is counted?
+**Central question:** How can one certify both enough clean trials and enough completed work without conditioning incorrectly on the deadline?
 
-**Understanding target:** Connect the conditional error bound over $`\Theta(\sqrt N)`$ active calls to the frequency and capacity of sufficiently long cycles. Explain why cycle length and qualification may be correlated, why the cost argument remains valid, and how startup, deadline, and verification complete a deterministic bounded-error budget.
+**Understanding target:** Connect the single-window error and waiting-cost arguments to the critical bank's fixed-size trials. Explain why $`m_jh(a)\le\eta`$ bounds corruption conditional on trial-start history, how adapted concentration controls the deterministic first $`R_j`$ trials of an indefinite schedule, and how separate renewal-cycle occupation bounds put these trials inside the cap. Combine the two events without assuming independence or reusing the clean probability after conditioning on completion. Account for the startup timeout and the immediate, charged verification slot.
 
-**Dependencies and story role:** [M12](#m12), [M17](#m17), [M25](#m25). This establishes the complete upper cost of the selective policy.
+**Dependencies and story role:** [M12](#m12), [M17](#m17), [M25](#m25). This joins the causal policy to the probability guarantees needed for a deterministic upper bound.
 
-**Conceptual connection:** Low conditional risk is useful only after its exposure benefit is balanced against the charged time needed to find it.
+**Conceptual connection:** A clean-trial guarantee and a completion-time guarantee concern correlated events; bounding them separately preserves both statements.
 
-**Source pointers:** Anchor connection: [Childs §19.3, success probabilities][childs-amplification], and [§21.1, query accounting][childs-query-model]. Canonical: [error on active calls](../science/predictable-queries.md#error-on-active-calls), [charged cost and deadline](../science/predictable-queries.md#charged-cost-and-a-fixed-deadline), and [stationary startup](../science/predictable-queries.md#stationary-startup).
+**Source pointers:** Anchor connection: [Childs §19.3, success probabilities][childs-amplification], and [§21.1, query accounting][childs-query-model]. Canonical: [single-window error](../science/predictable-queries.md#error-on-active-calls), [single-window deadline](../science/predictable-queries.md#charged-cost-and-a-fixed-deadline), and [critical-bank finite-horizon proof](../science/critical-banks.md); bridge: [why every scale contributes](bridge.md#why-every-scale-contributes).
 
 ### M27
 
-**The matching converse for predictable queries**
+**The complete alternating-family phase diagram**
 
-**Central question:** Why can no more elaborate adaptive algorithm beat the selective policy's search exponent?
+**Central question:** Why does the same opportunity bound select a linear law, a critical logarithmic gain, or a sublinear power law?
 
-**Understanding target:** Interpret $`B_N=\mathbb E_\pi\min\{\sqrt N,h(A)^{-1}\}`$ as a capped bound on conditional opportunity. Explain why the even-age contribution dominates in the stated strict parameter regime and yields the matching cost $`\Theta(N^{1/2+(\alpha-1)/(2\beta)})`$, including arbitrary protected memory and adaptive control.
+**Understanding target:** Interpret $`B_N=\mathbb E_\pi\min\{\sqrt N,h(A)^{-1}\}`$ as a capped bound on conditional opportunity. For fixed $`\beta>1`$, relate its summable, harmonic, and power-law even-age contributions to costs $`\Theta(N)`$ below $`\beta=\alpha-1`$, $`\Theta(N/\log N)`$ at equality, and $`\Theta(N^{1/2+(\alpha-1)/(2\beta)})`$ above it. Explain why each critical bank contributes order $`1/N`$ per physical call and why logarithmically many banks attain the harmonic budget. Retain the converse's allowance of arbitrary protected memory and adaptive control.
 
-**Dependencies and story role:** [M13](#m13), [M24](#m24), [M25](#m25), [M26](#m26). This integrates the second mechanism into an optimality theorem.
+**Dependencies and story role:** [M13](#m13), [M24](#m24), [M25](#m25), [M26](#m26). This combines the algorithms and universal lower bound into a complete diagram for $`\beta>1`$.
 
 **Conceptual connection:** Bounding available conditional information before averaging prevents an adaptive choice of query state from evading the converse.
 
-**Source pointers:** Anchor: [Childs §§23.1–23.3, adversarial lower bounds][childs-adversaries]. Canonical: [the stationary hazard bound](../science/progress-bound.md#stationary-hazard-bound) and [the alternating-family lower bound](../science/predictable-queries.md#lower-bound-for-adaptive-algorithms).
+**Source pointers:** Anchor: [Childs §§23.1–23.3, adversarial lower bounds][childs-adversaries]. Canonical: [the stationary hazard bound](../science/progress-bound.md#stationary-hazard-bound), [the strict-regime lower bound](../science/predictable-queries.md#lower-bound-for-adaptive-algorithms), and [the critical-bank theorem and phase diagram](../science/critical-banks.md).
 
 ### M28
 
@@ -414,7 +414,7 @@ M15–M20 assemble the truncated-moment law from an interrupted run and a univer
 
 **Central question:** What advantage has been established once access, memory, and the advancing clock are all accounted for?
 
-**Understanding target:** Explain the classical $`\Theta(N)`$ bound in the same flagged oracle model and the quantum algorithms' $`O(\log N)`$ workspace. Account for active, dummy, startup, and verification calls. Distinguish the theorem's oracle cost from gate synthesis and laboratory time, and recognize that equal single-call channels do not specify the multitime process experienced by an adaptive algorithm.
+**Understanding target:** Explain the classical $`\Theta(N)`$ bound in the same flagged oracle model. Distinguish the single-register algorithms' $`O(\log N)`$ workspace from the critical construction's $`O(\log N)`$ banks and $`O(\log^2 N)`$ protected qubits and classical counter bits. Account for active, dummy, startup, and verification calls inside the deterministic cap. Distinguish the theorem's oracle cost from gate synthesis and laboratory time, and recognize that equal single-call channels do not specify the multitime process experienced by an adaptive algorithm.
 
 **Dependencies and story role:** [M14](#m14), [M20](#m20), [M27](#m27), [M28](#m28). This interprets the comparison in the complete operational model.
 
@@ -424,17 +424,17 @@ M15–M20 assemble the truncated-moment law from an interrupted run and a univer
 
 ### M30
 
-**The global meaning of the two theorems**
+**The global meaning of the search laws**
 
 **Central question:** What do the matching results establish about temporal noise, and which conclusions remain outside their scope?
 
-**Understanding target:** Synthesize the regular-hazard moment law and the positive-hazard matched-clock separation, including the finite-variance example with costs $`N`$ and $`N^{3/4}`$. Attribute ideal query foundations to the anchor, noisy converse machinery to ARS, and renewal-specific analysis to this project. Preserve the zero-or-one promise, known fixed law, post-query flags, protected memory, fixed error, and excluded critical alternating-hazard boundary.
+**Understanding target:** Synthesize the regular-hazard moment law, the positive-hazard matched-clock separation with finite-variance costs $`N`$ and $`N^{3/4}`$, and the critical $`N/\log N`$ bank mechanism. Attribute ideal query foundations to the anchor, noisy converse machinery to ARS, and renewal-specific analysis to this project. Preserve the zero-or-one promise, known fixed law, post-query flags, protected memory, fixed error, and deterministic query cap. Recognize that the alternating-family diagram covers $`\beta>1`$ and leaves $`\beta=1`$ outside its claims.
 
 **Dependencies and story role:** [M20](#m20), [M22](#m22), [M23](#m23), [M27](#m27), [M28](#m28), [M29](#m29). This completes the narrative phase with the contribution, its proof structure, and its limits as one account.
 
-**Conceptual connection:** Optimal noisy computation depends on the opportunities accessible to an algorithm under a specified information and timing model. The two theorems characterize one broad class and demonstrate why coarse summaries do not characterize every renewal clock.
+**Conceptual connection:** Optimal noisy computation depends on the opportunities accessible to an algorithm under a specified information and timing model. The moment law characterizes a broad class; selective queries expose the limits of coarse clock summaries; protected banks explain how opportunities at many scales can add.
 
-**Source pointers:** Anchor: [Childs §21.1, model specification][childs-query-model], and [§23.2, lower-bound reasoning][childs-adversary-method]. Canonical: [the finite-variance comparison](../science/comparisons.md#a-finite-variance-example), [scientific contribution and attribution](../science/interpretation.md#scientific-contribution-and-inherited-framework), and [scope of the second theorem](../science/predictable-queries.md#other-resources-and-scope).
+**Source pointers:** Anchor: [Childs §21.1, model specification][childs-query-model], and [§23.2, lower-bound reasoning][childs-adversary-method]. Canonical: [the finite-variance comparison](../science/comparisons.md#a-finite-variance-example), [scientific contribution and attribution](../science/interpretation.md#scientific-contribution-and-inherited-framework), [single-window scope](../science/predictable-queries.md#other-resources-and-scope), and [critical-bank scope and resources](../science/critical-banks.md).
 
 [childs]: https://www.cs.umd.edu/~amchilds/qa/qa.pdf
 [childs-basics]: https://www.cs.umd.edu/~amchilds/qa/qa.pdf#page=9

@@ -302,6 +302,59 @@ Q_\epsilon(N;L)
 
 The converse includes every adaptive algorithm allowed by the model, not just the displayed parking policy.
 
+## At the critical boundary: several protected banks
+
+At $`\beta=\alpha-1>1`$, the stationary opportunity bound has a logarithmic contribution from the even ages: its relevant summand is of order $`1/a`$ over a growing range. The matching cost is
+
+```math
+Q_\epsilon(N;L)=\Theta(N/\log N).
+```
+
+A single age window does not attain that logarithm. The [critical-bank construction](../science/critical-banks.md) assigns separate protected search registers to disjoint windows. Each register retains its own unfinished Grover trial between visits to its window, including across renewal events that occur while it is parked.
+
+Choose dyadic scales $`A_j=2^jA_0`$ up to $`N^{1/(4\alpha)}`$, where $`A_0`$ is a sufficiently large fixed power of two. Bank $`j`$ uses only the even pre-query ages in $`[A_j,2A_j)`$. Its trial contains
+
+```math
+m_j=\left\lfloor\frac{\eta A_j^\beta}{c_L}\right\rfloor,
+\qquad \eta=\frac1{16},
+```
+
+active Grover queries, then a measurement and one exact basis verification. The windows are disjoint, so a physical query serves at most one bank. Every other bank stays in protected memory. A verification follows a completing active query immediately: its age is either odd, if that query was unflagged, or zero, if it was flagged. It therefore consumes no active window slot, although it is fully charged.
+
+### A small scheduling example
+
+Two illustrative banks use the windows $`[4,8)`$ and $`[8,16)`$, with trial quotas three and five active queries. These small choices illustrate the operations; the theorem uses the prescribed $`m_j`$ and a sufficiently large $`A_0`$.
+
+Suppose a fresh cycle has length twelve. Its ages are $`0,\ldots,11`$, and age eleven is flagged. Bank 0 receives queries at ages four and six. Bank 1 receives queries at ages eight and ten. Both trials are still unfinished when the renewal occurs, and both states remain stored. In the next such cycle, bank 0 completes its third query at age four, measures a candidate, and verifies it at age five. It starts a fresh trial at age six. Bank 1 continues from its existing count of two, rather than starting again after the renewal. A flag on one bank's active call can damage that trial; it does not dephase the other protected bank.
+
+This example explains where each state resides and which calls are paid. It does not estimate success by assuming the displayed cycles occur. The probability proof uses the actual renewal law.
+
+### Why every scale contributes
+
+At criticality $`\alpha=\beta+1`$, a scale-$`A`$ window supplies active calls at a rate of order $`A^{1-\alpha}=A^{-\beta}`$ per physical call. A trial uses order $`A^\beta`$ active queries, so the rate of completed trials is of order $`A^{-2\beta}`$. For the selected scales, $`m_j=o(\sqrt N)`$, and a clean trial has success probability of order $`m_j^2/N`$. Its contribution per physical call is consequently of order
+
+```math
+A^{-2\beta}\frac{A^{2\beta}}{N}=\frac1N.
+```
+
+There are $`\Theta(\log N)`$ banks. Their contributions accumulate to order $`\log N/N`$ per charged call. This is an accounting explanation of the logarithm; the theorem separately proves that enough trials fit a fixed horizon.
+
+Each trial has probability at most $`m_jc_LA_j^{-\beta}\le\eta`$ of an active flag, conditional on the information at its start. The proof applies this bound to the deterministic first $`R_j`$ trials of an indefinite, outcome-independent schedule. An adapted concentration argument gives enough clean trials without assuming their independence. Separately, concentration of complete renewal-cycle counts puts those trials and their verification calls inside the deterministic cap. The two good events are combined by a union bound. Conditioning first on completion before the horizon would change the clean-trial distribution and would not justify the same probability bound.
+
+The algorithm stores its first verified mark and continues the fixed schedule until the cap; this keeps trial boundaries independent of measurement outcomes. It includes the charged first-flag timeout for hidden stationary age. With $`O(\log N)`$ banks of $`\lceil\log_2N\rceil`$ qubits, $`O(\log^2N)`$ protected qubits and classical counter bits suffice.
+
+Using only $`k`$ of these windows gives the attainable tradeoff $`O(N/k)`$ queries with $`O(k\log N)`$ protected qubits, for $`1\le k\le k_N`$, where $`k_N`$ is the full bank count. This explains how the construction spends memory; it is not a lower bound on the memory needed by every optimal algorithm.
+
+For fixed $`\alpha>1`$ and $`\beta>1`$, the [complete alternating-family diagram](../science/critical-banks.md) is
+
+| Parameter range | Optimal query cost |
+|---|---:|
+| $`\beta<\alpha-1`$ | $`\Theta(N)`$ |
+| $`\beta=\alpha-1`$ | $`\Theta(N/\log N)`$ |
+| $`\beta>\alpha-1`$ | $`\Theta(N^{1/2+(\alpha-1)/(2\beta)})`$ |
+
+The last row is the existing single-window result. At equality, the bank construction attains the logarithmic opportunity budget of the same all-algorithm converse. This diagram keeps $`\beta>1`$; it supplies no boundary theorem at $`\beta=1`$.
+
 ## Equal mean and tail, different costs
 
 The smooth and alternating laws can be matched more closely than their exponent. Write their means as $`\mu_i`$ and tail coefficients as $`C_i>0`$, for $`i\in\{s,a\}`$. Choose $`0<c_*<\min_i C_i`$ and $`\lambda_i=c_*/C_i`$.
@@ -340,6 +393,6 @@ Their higher finite moments need not have equal numerical values, and their full
 
 The [model](../science/model.md) supplies a perfect XOR operation, index-only pinching, post-query event flags, ideal controls and protected workspace. The clock advances on calls. Every startup, active, dummy and verification call is counted; input-independent state preparation loads no hidden data. The output is a classical index or `none`.
 
-The laws are fixed and known, the input has zero or one mark, and the error target is fixed. Constants and the asymptotic onset may depend on the law. The results do not supply a gate-count or physical wall-clock theorem, noise-law learning, or a matching theorem when all memory is noisy or flags are absent. The alternating theorem uses the strict condition $`\beta>\max\{1,\alpha-1\}`$; its excluded critical boundary is not solved here.
+The laws are fixed and known, the input has zero or one mark, and the error target is fixed. Constants and the asymptotic onset may depend on the law. The results do not supply a gate-count or physical wall-clock theorem, noise-law learning, or a matching theorem when all memory is noisy or flags are absent. The single-window construction uses $`\beta>\max\{1,\alpha-1\}`$. The bank construction closes its critical boundary $`\beta=\alpha-1>1`$ with the larger $`O(\log^2N)`$ protected-space budget. The line $`\beta=1`$ remains outside these statements.
 
 The [verification record](../verification/README.md) checks finite channels, parking and renewal identities. Analytical proofs establish asymptotic optimality. The [milestone map](milestones.md) connects these local objects and proof steps into the complete scientific argument, while the [science guide](../science/README.md) provides the specialist route.
