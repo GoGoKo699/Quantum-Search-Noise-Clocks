@@ -389,6 +389,12 @@ Q_\epsilon(N;\widetilde L_a)=\Theta(N^{3/4}).
 
 Their higher finite moments need not have equal numerical values, and their full survival sequences need not coincide. The comparison fixes the average risk and leading tail while allowing different conditional risks at individual ages. Past flags make those ages usable for scheduling.
 
+## From full index dephasing to address-bank measurements
+
+A known partition of the query addresses defines which coherences an event preserves. The oracle applies the XOR, then projects onto a bank and reports its label. The clock flag determines the next age. The bank label is a separate classical observation with probabilities determined by the query state.
+
+A Grover state supported in one bank is unaffected by an event. A state spanning many banks can be parked while the clock is at a risky age. For the alternating clock with parameters $`(\alpha,\beta)=(3,4)`$, these two operations support an optimal split of pooled and individual-bank searches. Address banks here are subsets of the oracle domain. The critical banks in the previous construction are protected registers holding partial searches. The two uses of the term describe different parts of the model. [Address-bank theorem](../science/renewal-bank-search.md)
+
 ## Reading the result with its assumptions
 
 The [model](../science/model.md) supplies a perfect XOR operation, index-only pinching, post-query event flags, ideal controls and protected workspace. The clock advances on calls. Every startup, active, dummy and verification call is counted; input-independent state preparation loads no hidden data. The output is a classical index or `none`.
