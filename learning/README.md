@@ -4,7 +4,9 @@
 
 Imagine searching a list with a quantum device whose query register is occasionally dephased. A flag reports each event after the query. The intervals between events matter, but so does the conditional risk of the next event at the age the clock has reached. Protected memory makes that distinction operational: a search state can remain stored during a risky call and take part in a later, safer call. Every call still costs one query.
 
-The learning route connects three results. A truncated second moment determines optimal search cost under a global hazard condition. Predictable low-risk ages can give different search exponents even for clocks with equal mean spacing and the same leading survival tail. At the critical boundary of that alternating family, a bank of protected partial searches pools many age scales and attains $`\Theta(N/\log N)`$ queries.
+The learning route starts with three results for full index dephasing. A truncated second moment determines optimal search cost under a global hazard condition. Predictable low-risk ages can give different search exponents even for clocks with equal mean spacing and the same leading survival tail. At the critical boundary of that alternating family, a bank of protected partial searches pools many age scales and attains $`\Theta(N/\log N)`$ queries.
+
+The [address-bank extension](../science/renewal-bank-search.md) carries the protected-memory schedule over to a clock that sometimes reveals only a bank. The split algorithm combines cross-bank Grover search at low-risk ages with within-bank searches that can use all ages. The adaptive proof distinguishes the exogenous flag from the input-dependent bank record.
 
 ## One anchor and a bridge
 

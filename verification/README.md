@@ -12,6 +12,7 @@ From the repository root, using Python 3.12 or a compatible environment:
 python -m pip install -r verification/requirements.txt
 python verification/check_models.py
 python verification/check_critical_banks.py
+python verification/check_renewal_bank_search.py
 ```
 
 The original model script writes `verification/results.json`; the critical-bank script writes `verification/critical-bank-results.json`. Each accepts `--output PATH`. NumPy is the only third-party dependency. The outputs record the actual interpreter and NumPy versions, numerical tolerance, and SHA-256 hashes of the executed sources. The original script also records its deterministic seed; the critical-bank checks use exhaustive histories and fixed channel inputs. Timestamps and floating-point roundoff can differ on a rerun.
@@ -54,6 +55,12 @@ The recorded critical-bank run used CPython 3.12.14 and NumPy 2.3.5:
 | Maximum clean-trial trace distance | $`7.91\times10^{-15}`$ |
 | Charged trial verifications | 72 |
 | Exact basis verification cases | 96 |
+
+## Renewal address-bank checks
+
+The [joint result](../science/renewal-bank-search.md) uses a stationary exogenous clock and reports bank outcomes separately. The finite verifier applies an explicit XOR swap to the marked address and sums the squared distances across orthogonal bank outcomes. Seeded complex states, bank shapes, and event probabilities cover 480 one-call drift checks. A finite sum over two million ages gives 0.497557 for the last log slope of the capped inverse-hazard expectation, approaching the analytic value $`1/2`$ for this cutoff convention. The threshold check covers 301 partitions and verifies the exponent arithmetic with exact fractions.
+
+The renewal address-bank verifier prints its results to standard output. The drift estimate and asymptotic scaling follow from the analytical proof. [Joint proof](https://github.com/GoGoKo699/Coarse-Dephasing-Quantum-Search/blob/main/science/renewal-bank-search.md)
 
 ## Recorded run
 
